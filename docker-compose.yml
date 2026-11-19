@@ -1,0 +1,145 @@
+services:
+  # ============================================================================
+  # RED TEAM: Headless Kali Linux with Web Terminal (ttyd)
+  # ============================================================================
+  red-kali:
+    build:
+      context: ./red
+      dockerfile: Dockerfile
+    container_name: red-kali
+    hostname: kali-attacker
+    restart: unless-stopped
+    ports:
+      - "7681:7681" # Web terminal accessible at http://<pi-ip>:7681
+    networks:
+      red-net:
+        ipv4_address: 172.20.10.100
+    environment:
+      - BLUE_DC_IP=172.20.20.10
+      - BLUE_WEB_IP=172.20.20.20
+      - DOMAIN=PURPLE.LAB
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    stdin_open: true
+    tty: true
+
+  # ============================================================================
+  # BLUE TEAM: Samba 4 Active Directory Domain Controller (ARM64 Native)
+  # Pre-seeded with Kerberoastable and AS-REP Roastable accounts
+  # ============================================================================
+  blue-dc:
+    build:
+      context: ./blue/ad-dc
+      dockerfile: Dockerfile
+    container_name: blue-dc
+    hostname: dc01
+    restart: unless-stopped
+    networks:
+      blue-net:
+        ipv4_address: 172.20.20.10
+    environment:
+      - REALM=PURPLE.LAB
+      - DOMAIN=PURPLE
+      - ADMIN_PASS=P@ssw0rd123!
+    cap_add:
+      - NET_ADMIN
+      - SYS_ADMIN
+
+  # ============================================================================
+  # BLUE TEAM: Vulnerable Web Application (Diagnostic Tool)
+  # ============================================================================
+  blue-web:
+    build:
+      context: ./blue/web
+      dockerfile: Dockerfile
+    container_name: blue-web
+    hostname: web-target
+    restart: unless-stopped
+    ports:
+      - "8080:80" # Web app accessible at http://<pi-ip>:8080
+    networks:
+      blue-net:
+        ipv4_address: 172.20.20.20
+
+  # ============================================================================
+  # MODULE: Canary SSH Honeypot (Deception Engineering)
+  # ============================================================================
+  canary-honeypot:
+    build:
+      context: ./modules/honeypot
+      dockerfile: Dockerfile
+    container_name: canary-honeypot
+    hostname: honeypot-ssh
+    restart: unless-stopped
+    networks:
+      blue-net:
+        ipv4_address: 172.20.20.30
+    volumes:
+      - ./logs/suricata:/var/log/suricata
+
+  # ============================================================================
+  # BLUE TEAM / SENSOR: Suricata Network Intrusion Detection System
+  # ============================================================================
+  blue-sensor:
+    build:
+      context: ./blue/sensor
+      dockerfile: Dockerfile
+    container_name: blue-sensor
+    hostname: suricata-ids
+    restart: unless-stopped
+    network_mode: "host" # Sniffs host virtual interfaces directly
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+      - SYS_NICE
+    volumes:
+      - ./logs/suricata:/var/log/suricata
+
+  # ============================================================================
+  # MODULE: SOAR Auto-Containment Engine (Active Self-Healing Defense)
+  # ============================================================================
+  blue-soar:
+    build:
+      context: ./modules/soar
+      dockerfile: Dockerfile
+    container_name: blue-soar
+    restart: unless-stopped
+    network_mode: "host"
+    cap_add:
+      - NET_ADMIN
+    volumes:
+      - ./logs/suricata:/var/log/suricata:ro
+    depends_on:
+      - blue-sensor
+
+  # ============================================================================
+  # BLUE TEAM: Live Web Log & Threat Stream Dashboard
+  # ============================================================================
+  blue-dashboard:
+    build:
+      context: ./blue/siem
+      dockerfile: Dockerfile
+    container_name: blue-dashboard
+    restart: unless-stopped
+    ports:
+      - "8443:8443" # Live alert stream at http://<pi-ip>:8443
+    volumes:
+      - ./logs/suricata:/var/log/suricata:ro
+    depends_on:
+      - blue-sensor
+
+# ==============================================================================
+# SEGMENTED NETWORKS: Red vs. Blue (Bridge isolated)
+# ==============================================================================
+networks:
+  red-net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.10.0/24
+  blue-net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.20.0/24

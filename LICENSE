@@ -1,0 +1,73 @@
+SECUREBYTEZ DUAL-LICENSING AGREEMENT
+Project: Red vs Blue Pi (Pocket Cybersecurity Lab)
+Copyright (c) 2026 SecureBytez & Jason Dong (@dongkeykong)
+Author & Creator: Jason Dong (@dongkeykong)
+Official Repository: https://github.com/dongkeykong/RedVBluePi
+Commercial Inquiries: licensing@securebytez.com | https://securebytez.com
+All Rights Reserved.
+
+================================================================================
+PART 1: NON-COMMERCIAL & COMMUNITY LICENSE
+(Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International)
+================================================================================
+
+You are free to:
+1. Share: Copy, redistribute, and publish the material in any medium or format.
+2. Adapt: Remix, transform, and build upon the material for learning and research.
+
+Under the following terms:
+
+* ATTRIBUTION (BY): You must give appropriate credit to SecureBytez and 
+  Jason Dong (@dongkeykong), provide a direct link to the official repository
+  (https://github.com/dongkeykong/RedVBluePi) and website (https://securebytez.com),
+  and indicate if changes were made. You may do so in any reasonable manner, but
+  not in any way that suggests the licensors endorse you or your use.
+
+* NON-COMMERCIAL (NC): You may NOT use the material for commercial purposes.
+  This includes, but is not limited to:
+  - Charging admission, enrollment, or tuition fees for courses, bootcamps, workshops,
+    or academies that utilize this software, scripts, or curriculum.
+  - Bundling, embedding, or reselling this software with hardware appliances,
+    pre-flashed storage devices, or cloud platforms for profit.
+  - Offering paid software-as-a-service (SaaS) or hosted cyber-range environments
+    derived from this project.
+  - Using this software in fee-charging consulting, commercial penetration testing,
+    or commercial client demonstrations.
+
+* SHARE-ALIKE (SA): If you remix, transform, or build upon the material, you must
+  distribute your contributions under the exact same license terms as the original.
+
+For full legal code: https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+
+================================================================================
+PART 2: COMMERCIAL, BOOTCAMP & INSTITUTIONAL LICENSING
+================================================================================
+
+Any use of this software, scripts, architecture, scenarios, or curriculum in
+connection with a commercial, for-profit enterprise requires a separate, written
+Commercial License directly from SecureBytez.
+
+A Commercial License is required for:
+1. For-profit coding bootcamps, cybersecurity academies, and professional training centers.
+2. Universities, colleges, and accredited institutions charging student tuition.
+3. Managed Security Service Providers (MSSPs) and enterprise corporate training programs.
+4. Hardware vendors or distributors reselling pre-configured appliances.
+
+For commercial pricing, institutional multi-seat licenses, cohort subscriptions,
+and bespoke enterprise scenario expansion packs, please contact:
+
+  SecureBytez Commercial Licensing Department
+  Website: https://securebytez.com
+  Email:   licensing@securebytez.com
+  GitHub:  https://github.com/dongkeykong/RedVBluePi
+
+================================================================================
+PART 3: DISCLAIMER & SAFE HARBOR
+================================================================================
+
+This laboratory environment is designed solely for educational, defensive, and
+authorized cybersecurity training. The licensors (SecureBytez and Jason Dong) assume
+no liability and are not responsible for any misuse, damage, or legal consequences
+caused by the use or misapplication of this software or its simulated adversary
+tactics. All attack scenarios must strictly be executed within isolated virtual
+lab networks.

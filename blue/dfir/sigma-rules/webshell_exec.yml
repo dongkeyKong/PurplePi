@@ -1,0 +1,34 @@
+title: Web Application Command Injection Leading to Shell
+id: a8c13f99-281b-4192-ba72-d918237192ea
+status: production
+description: Detects command injection metacharacters passed in HTTP parameters followed by shell invocation.
+references:
+    - https://attack.mitre.org/techniques/T1190/
+    - https://attack.mitre.org/techniques/T1059/004/
+author: SecureBytez Detection Engineering
+date: 2026-11-18
+logsource:
+    category: webserver
+    service: http
+detection:
+    selection:
+        http.url|contains:
+            - '; id'
+            - '; whoami'
+            - 'nc -e'
+            - '/bin/sh'
+            - 'subprocess'
+    condition: selection
+fields:
+    - src_ip
+    - dest_ip
+    - http.url
+    - http.method
+falsepositives:
+    - Rare diagnostic tools with unencoded administrative parameters
+level: critical
+tags:
+    - attack.initial_access
+    - attack.t1190
+    - attack.execution
+    - attack.t1059.004

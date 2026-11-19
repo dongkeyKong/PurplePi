@@ -1,0 +1,7 @@
+logs/
+*.pyc
+__pycache__/
+.DS_Store
+*.swp
+asrep_hashes.txt
+kerberoast_hashes.txt

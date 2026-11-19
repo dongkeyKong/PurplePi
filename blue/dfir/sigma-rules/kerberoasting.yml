@@ -1,0 +1,27 @@
+title: Suspicious Kerberos Service Ticket Request (Kerberoasting)
+id: f4a87b1c-92b5-4011-92ea-281b37fa0919
+status: experimental
+description: Detects abnormal bursts of Kerberos TGS-REQ service ticket requests often indicative of Kerberoasting attacks.
+references:
+    - https://attack.mitre.org/techniques/T1558/003/
+author: SecureBytez Detection Engineering
+date: 2026-11-18
+logsource:
+    category: network_traffic
+    service: suricata
+detection:
+    selection:
+        dest_port: 88
+        proto: tcp
+        alert.signature|contains: 'Kerberos Service Ticket Request'
+    condition: selection
+fields:
+    - src_ip
+    - dest_ip
+    - alert.signature
+falsepositives:
+    - High-volume legitimate enterprise SharePoint/SQL service authentication
+level: high
+tags:
+    - attack.credential_access
+    - attack.t1558.003
