@@ -1,6 +1,7 @@
-# 🍓 Red vs Blue Pi: The Pocket Cybersecurity Lab
-### Created by Jason Dong ([@dongkeykong](https://github.com/dongkeykong)) & [SecureBytez.com](https://securebytez.com)
-**Official Repository**: [https://github.com/dongkeykong/RedVBluePi](https://github.com/dongkeykong/RedVBluePi)
+# 🟣 PurplePi: The Pocket Cyber Range
+### Dual-Sided Red vs. Blue Adversary Simulation for Raspberry Pi
+**Created by Jason Dong ([@dongkeykong](https://github.com/dongkeykong)) & [SecureBytez.com](https://securebytez.com)**  
+**Official Repository**: [https://github.com/dongkeykong/PurplePi](https://github.com/dongkeykong/PurplePi)
 
 A lightweight, automated, all-in-one **Red Team vs. Blue Team cybersecurity homelab** tailored specifically for the **Raspberry Pi (Pi 4 or Pi 5, 4GB/8GB)**. 
 
@@ -56,8 +57,8 @@ chmod +x doctor.sh setup.sh teardown.sh
 2. Clone this repository and run the setup script:
 
 ```bash
-git clone https://github.com/dongkeykong/RedVBluePi.git
-cd RedVBluePi
+git clone https://github.com/dongkeykong/PurplePi.git
+cd PurplePi
 sudo ./setup.sh
 ```
 
