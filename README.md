@@ -3,7 +3,7 @@
 **Created by Jason Dong ([@dongkeykong](https://github.com/dongkeykong)) & [SecureBytez.com](https://securebytez.com)**  
 **Official Repository**: [https://github.com/dongkeykong/PurplePi](https://github.com/dongkeykong/PurplePi)
 
-A lightweight, automated, all-in-one **Red Team vs. Blue Team cybersecurity homelab** tailored specifically for the **Raspberry Pi (Pi 4 or Pi 5, 4GB/8GB)**. 
+A lightweight, automated, all-in-one **Red Team vs. Blue Team cybersecurity homelab** tailored specifically for the **Raspberry Pi (Pi 4 or Pi 5, 4GB/8GB)** and 64-bit Linux environments. 
 
 Runs entirely inside lightweight ARM64-native Docker containers with segmented virtual subnets, consuming less than **2.5 GB of RAM**.
 
@@ -21,22 +21,25 @@ This project is protected by the **SecureBytez Dual-Licensing Agreement** (Copyr
 
 ---
 
-## 🏗️ Architecture
+## 🏗️ Architecture & Network Isolation
+
+PurplePi is strictly isolated within virtual Docker bridges to guarantee **zero risk of scanning, poisoning, or disrupting your local home router or connected smart home devices**:
 
 ```text
                         [ Raspberry Pi Host (Pi OS / Debian ARM64) ]
                                              │
-                       [ Virtual Docker Network Bridge (IP Forwarding) ]
-                  ┌──────────────────────────┴──────────────────────────┐
-                  ▼                                                     ▼
-     🔴 [ RED TEAM LAN: 172.20.10.0/24 ]                   🛡️ [ BLUE TEAM LAN: 172.20.20.0/24 ]
-     • Container: red-kali (172.20.10.100)                 • blue-dc (172.20.20.10): Samba 4 AD DC
-     • Web Terminal UI: http://<pi-ip>:7681                • blue-web (172.20.20.20): Web Target (Port 8080)
-     • Tools: Impacket, NetExec, BloodHound,               • canary-honeypot (172.20.20.30): SSH Trap
-              Nmap, Hydra, ttyd, Scenarios Menu,           • blue-sensor: Suricata IDS sniffing traffic
-              Red Command Arsenal, CTF Engine              • blue-soar: Automatic IP containment engine
-                                                           • blue-dashboard: SOC UI (Port 8443)
-                                                           • blue/dfir: Forensic Triage, YARA, Sigma
+                        [ Virtual Docker Network Bridge (IP Forwarding) ]
+                   ┌──────────────────────────┴──────────────────────────┐
+                   ▼                                                     ▼
+      🔴 [ RED TEAM LAN: 172.20.10.0/24 ]                   🛡️ [ BLUE TEAM LAN: 172.20.20.0/24 ]
+      • Container: red-kali (172.20.10.100)                 • blue-dc (172.20.20.10): Samba 4 AD DC
+      • Web Terminal UI: http://<pi-ip>:7681                • blue-web (172.20.20.20): Web Target (Port 8080)
+      • Tools: Impacket, NetExec, BloodHound,               • canary-honeypot (172.20.20.30): SSH Trap (Port 2222)
+               Nmap, Hydra, ttyd, Scenarios Menu,           • blue-sensor: Suricata IDS sniffing traffic
+               Red Command Arsenal, CTF Engine              • blue-soar: Automatic IP containment engine
+                                                            • blue-dashboard: SOC UI + Canary Feed (Port 8443)
+                                                            • blue/dfir: Forensic Triage, YARA, Sigma
+                                                            • blue/remediate: Hardening Workshop
 ```
 
 ---
@@ -62,6 +65,11 @@ cd PurplePi
 sudo ./setup.sh
 ```
 
+Once running, access the services in your browser:
+- 🔴 **Red Team Web Terminal**: `http://<pi-ip>:7681`
+- 🛡️ **Blue Team SOC Threat Stream & Canary Feed**: `http://<pi-ip>:8443`
+- 🌐 **Vulnerable Web Diagnostic Target**: `http://<pi-ip>:8080`
+
 ---
 
 ## 🎯 The 10 Adversary Scenarios (Common to Rare)
@@ -70,6 +78,8 @@ Open `http://<pi-ip>:7681` (Red Team Web Terminal) and run:
 ```bash
 /workspace/choose-scenario.sh
 ```
+
+💡 **Interactive Guided Walkthrough Mode**: Press `g` to toggle between **[Fast Automated]** and **[Guided Walkthrough]**. Guided mode breaks down the operational objective, the MITRE ATT&CK technique, and what the Blue Team SOC observes before launching each stage!
 
 - **Scenario 1: Web Exploit & Reverse Shell (`T1190`, `T1059.004`)**: Command injection leading to an interactive reverse shell.
 - **Scenario 2: Active Directory Roasting Suite (`T1558.003`, `T1558.004`)**: AS-REP Roasting (`svc_backup`) and Kerberoasting (`svc_sql`).
@@ -81,6 +91,20 @@ Open `http://<pi-ip>:7681` (Red Team Web Terminal) and run:
 - **Scenario 8: AD CS / Golden Certificate Forgery (`T1649`)**: ESC1 PKI template abuse generating rogue client certificates.
 - **Scenario 9: DCSync Directory Replication Attack (`T1003.006`)**: Mimicking a Domain Controller via `MS-DRSR` to extract NTDS hashes.
 - **Scenario 10: Covert Exfiltration via DNS & ICMP Tunnels (`T1048.003`)**: Data exfiltration through ICMP payloads and encoded DNS lookups.
+
+---
+
+## 🛡️ Defender Hardening & Remediation Workshop
+
+PurplePi closes the complete security engineering loop: **Attack ➔ Detect ➔ Contain ➔ Remediate ➔ Re-Verify**. Run the interactive remediation manager on the host:
+```bash
+chmod +x ./blue/remediate/remediation-lab.sh
+./blue/remediate/remediation-lab.sh
+```
+- **Challenge 1**: Patch the command injection vulnerability in the Web Diagnostic Portal. Re-run Scenario 1 to verify the attack fails!
+- **Challenge 2**: Remediate AS-REP Roasting on `svc_backup` by enforcing Kerberos Pre-Authentication.
+- **Challenge 3**: Mitigate Kerberoasting on `svc_sql` by removing rogue Service Principal Names.
+- **Reset State**: 1-click restoration back to default vulnerable training state.
 
 ---
 
@@ -122,8 +146,8 @@ The lab includes field-tested command reference manuals:
 
 ## 🧩 Advanced Homelab Modules
 
-- **🪤 Deception Engineering**: Decoy SSH canary trap (`172.20.20.30:2222`) logging probe attempts to `/var/log/suricata/honeypot.log`.
-- **⚡ SOAR Auto-Containment**: Listens to live alerts and automatically drops attacking IPs via `iptables DROP` when ransomware or DCSync occurs.
+- **🪤 Deception Engineering**: Decoy SSH canary trap (`172.20.20.30:2222`) logging probe attempts to `/var/log/suricata/honeypot.log` and streaming directly to the Blue SOC UI.
+- **⚡ SOAR Auto-Containment**: Listens to live alerts and automatically drops attacking IPs via `iptables DROP` when ransomware or DCSync occurs (with strict subnet safety guards).
 - **🔬 Packet Capture & Forensics**: Run `./modules/forensics/capture-pcap.sh 60` to capture live `.pcap` files for Wireshark inspection.
 - **📋 Vulnerability Management Audit**: Run `./modules/vuln-audit/audit-environment.sh` to check for security misconfigurations.
 

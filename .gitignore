@@ -5,3 +5,4 @@ __pycache__/
 *.swp
 asrep_hashes.txt
 kerberoast_hashes.txt
+bytecheck_audit_report.html
