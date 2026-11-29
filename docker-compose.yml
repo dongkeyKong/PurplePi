@@ -126,6 +126,7 @@ services:
       - "8443:8443" # Live alert stream at http://<pi-ip>:8443
     volumes:
       - ./logs/suricata:/var/log/suricata:ro
+      - ./logs/pcaps:/logs/pcaps:ro
     depends_on:
       - blue-sensor
 

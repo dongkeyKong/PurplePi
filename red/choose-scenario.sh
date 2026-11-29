@@ -79,13 +79,14 @@ show_menu() {
   [AUTOMATION & SIMULATION ENGINES]
  11) Run Full 10-Stage Enterprise Killchain (1 through 10 in Sequence)
  12) Start Purple Chaos Daemon (Continuous Automated Background Traffic)
+ 13) Launch Timed Incident Response Speedrun (3-Minute Live Challenge)
 
   [SECURITY EXPERT ARSENAL & REFERENCE]
- 13) View Red Team Command Arsenal (Field Manual)
- 14) Exit to Shell
+ 14) View Red Team Command Arsenal (Field Manual)
+ 15) Exit to Shell
 ========================================================================
 EOF
-    echo -n "Select an option [1-14 or 'g']: "
+    echo -n "Select an option [1-15 or 'g']: "
 }
 
 while true; do
@@ -200,7 +201,8 @@ while true; do
             read -p "Press [Enter] to return to menu..."
             ;;
         12) /workspace/scenarios/chaos-daemon.sh ;;
-        13)
+        13) /workspace/scenarios/speedrun-challenge.sh; read -p "Press [Enter] to return to menu..." ;;
+        14)
             clear
             if command -v less &>/dev/null; then
                 less /workspace/arsenal/red-team-cheatsheet.md
@@ -209,7 +211,7 @@ while true; do
             fi
             read -p "Press [Enter] to return to menu..."
             ;;
-        14)
+        15)
             echo "Exiting to bash shell..."
             break
             ;;

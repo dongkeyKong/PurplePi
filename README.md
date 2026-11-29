@@ -66,9 +66,10 @@ sudo ./setup.sh
 ```
 
 Once running, access the services in your browser:
-- 🔴 **Red Team Web Terminal**: `http://<pi-ip>:7681`
-- 🛡️ **Blue Team SOC Threat Stream & Canary Feed**: `http://<pi-ip>:8443`
+- 🛡️ **Blue Team Split-Screen Range & SOC Dashboard**: `http://<pi-ip>:8443`
+  - *Includes embedded Red Team Kali Terminal (`:7681`), Suricata NIDS telemetry, Canary SSH Honeypot feed, CTF scoreboard, and Wireshark PCAP bundle exporter.*
 - 🌐 **Vulnerable Web Diagnostic Target**: `http://<pi-ip>:8080`
+- 🔴 **Direct Red Web Terminal (Standalone)**: `http://<pi-ip>:7681`
 
 ---
 
@@ -150,6 +151,18 @@ The lab includes field-tested command reference manuals:
 - **⚡ SOAR Auto-Containment**: Listens to live alerts and automatically drops attacking IPs via `iptables DROP` when ransomware or DCSync occurs (with strict subnet safety guards).
 - **🔬 Packet Capture & Forensics**: Run `./modules/forensics/capture-pcap.sh 60` to capture live `.pcap` files for Wireshark inspection.
 - **📋 Vulnerability Management Audit**: Run `./modules/vuln-audit/audit-environment.sh` to check for security misconfigurations.
+
+---
+
+## 🧪 Automated End-to-End Scenario Verification
+
+To programmatically prove and verify that all 10 adversary scenarios execute successfully and trigger their respective Suricata detection alerts, run the automated test harness:
+
+```bash
+chmod +x ./tests/test-scenarios.sh
+sudo ./tests/test-scenarios.sh
+```
+The test suite executes each scenario inside `red-kali`, monitors `/var/log/suricata/eve.json` for matching detection signatures within a 6-second detection window, and outputs an executive pass/fail matrix.
 
 ---
 
