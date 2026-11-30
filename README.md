@@ -1,15 +1,13 @@
 <div align="center">
 
 ```text
-  ██████╗ ██╗   ██╗██████╗ ██████╗ ██╗     ███████╗██████╗ ██╗
-  ██╔══██╗██║   ██║██╔══██╗██╔══██╗██║     ██╔════╝██╔══██╗██║
-  ██████╔╝██║   ██║██████╔╝██████╔╝██║     █████╗  ██████╔╝██║
-  ██╔═══╝ ██║   ██║██╔══██╗██╔═══╝ ██║     ██╔══╝  ██╔═══╝ ██║
-  ██║     ╚██████╔╝██║  ██║██║     ███████╗███████╗██║     ██║
-  ╚═╝      ╚═════╝ ╚═╝  ╚═╝╚═╝     ╚══════╝╚══════╝╚═╝     ╚═╝
+    ____  __  ______  ____  __    ______ ____  ____
+   / __ \/ / / / __ \/ __ \/ /   / ____// __ \/  _/
+  / /_/ / / / / /_/ / /_/ / /   / __/  / /_/ // /  
+ / ____/ /_/ / _, _/ ____/ /___/ /___ / ____// /   
+/_/    \____/_/ |_/_/   /_____/_____//_/   /___/   
+          [ THE POCKET CYBER RANGE ]
 ```
-
-### ⚡ THE POCKET CYBER RANGE ⚡
 **Dual-Perspective Adversary Simulation & Autonomous Defense Grid for Raspberry Pi & ARM64 Linux**
 
 [![Platform](https://img.shields.io/badge/PLATFORM-Raspberry%20Pi%204%2F5%20ARM64-6e40c9?style=flat-square&logo=raspberrypi&logoColor=white)](https://github.com/dongkeykong/PurplePi)
@@ -30,7 +28,7 @@
 ```
 
 <p align="center">
-  <b>A complete enterprise corporate network under active siege—running in 2.3 GB RAM on a 4W credit card.</b><br/>
+  <b>A complete enterprise corporate network under active siege—running in 2.3 GB RAM.</b><br/>
   Execute real Active Directory attacks on the left. Watch live Suricata alerts & SOAR containment on the right.
 </p>
 
@@ -54,8 +52,8 @@ sudo ./setup.sh
 
 | Feature | Traditional Cyber Labs | 🟣 PurplePi |
 | :--- | :--- | :--- |
-| **Hardware** | \$1,000+ server rack / 64GB RAM | **\$45 – \$60 Raspberry Pi 4 / 5 (< 2.5 GB RAM)** |
-| **Power** | 250W – 450W power draw | **3W – 5W (Runs on a 5V phone charger)** |
+| **Hardware Cost** | \$800 – \$1,500+ server rack / 64GB RAM | **~\$55 pre-owned Pi 4 (4GB) to \$80–\$100+ Pi 5 (4GB/8GB)** |
+| **Power Draw** | 250W – 450W power draw (\$25–\$45/mo electricity) | **~3W–5W on Pi 4 (standard USB-C) • ~5W–12W under load on Pi 5 (27W PD)** |
 | **Spin-Up** | 3 to 6 hours of ISO downloads | **Sub-90-second instant spin-up via prebuilt images** |
 | **View** | Siloed Red OR Blue | **Split-Screen Dual View (Attack & Detect side-by-side on `:8443`)** |
 | **Safety** | May probe physical home LAN | **100% Air-Gapped Virtual Bridge (Zero home network leaks)** |
