@@ -131,12 +131,15 @@ if ! grep -q "^net.ipv4.ip_forward=1" /etc/sysctl.conf 2>/dev/null; then
 fi
 
 echo -e "${GREEN}[4/5] Initializing PurplePi Cyber Range containers...${NC}"
-if [ "$PULL_IMAGES" = true ]; then
-    echo -e "${CYAN}[*] Attempting to pull pre-built container layers...${NC}"
-    docker compose pull || true
+echo -e "${CYAN}[*] Checking for pre-built container images (GitHub Container Registry)...${NC}"
+if docker compose pull 2>/dev/null; then
+    echo -e "${GREEN}[✓] Prebuilt images loaded successfully! Launching range in seconds...${NC}"
+    docker compose up -d
+else
+    echo -e "${YELLOW}[!] Prebuilt image pull skipped or offline. Building locally from Dockerfiles...${NC}"
+    docker compose build
+    docker compose up -d
 fi
-docker compose build
-docker compose up -d
 
 echo -e "\n${PURPLE}======================================================================${NC}"
 echo -e "${GREEN}${BOLD}[✓] PurplePi Deployed Successfully!${NC}"
