@@ -27,7 +27,8 @@ RUN apt-get update && \
         tcpdump \
         procps \
         jq \
-        less && \
+        less \
+        netexec && \
     rm -rf /var/lib/apt/lists/*
 
 ENV VIRTUAL_ENV=/opt/venv
@@ -35,7 +36,7 @@ RUN python3 -m venv $VIRTUAL_ENV
 ENV PATH="$VIRTUAL_ENV/bin:$PATH"
 
 RUN pip install --no-cache-dir --upgrade pip setuptools wheel && \
-    pip install --no-cache-dir requests ldap3 bloodhound impacket netexec
+    pip install --no-cache-dir requests ldap3 bloodhound impacket
 
 WORKDIR /workspace
 
