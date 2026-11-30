@@ -2,7 +2,7 @@ FROM kalilinux/kali-rolling:latest
 
 ENV DEBIAN_FRONTEND=noninteractive
 
-# Install essential CLI tools, Python, network tools, and ttyd (web terminal)
+# Install essential CLI tools, Python, build headers for C extensions (needed by impacket/netexec), and ttyd
 RUN apt-get update && apt-get install -y --no-install-recommends \
     ca-certificates \
     curl \
@@ -16,6 +16,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     python3 \
     python3-pip \
     python3-venv \
+    python3-dev \
+    gcc \
+    libffi-dev \
+    libssl-dev \
     ttyd \
     hydra \
     smbclient \
@@ -25,12 +29,13 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     less \
     && rm -rf /var/lib/apt/lists/*
 
-# Install modern Active Directory attack tools via pipx / python venv
+# Install modern Active Directory attack tools in virtualenv with updated wheel & setuptools
 ENV VIRTUAL_ENV=/opt/venv
 RUN python3 -m venv $VIRTUAL_ENV
 ENV PATH="$VIRTUAL_ENV/bin:$PATH"
 
-RUN pip install --no-cache-dir \
+RUN pip install --no-cache-dir --upgrade pip setuptools wheel && \
+    pip install --no-cache-dir \
     impacket \
     netexec \
     bloodhound \
