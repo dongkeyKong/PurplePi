@@ -54,16 +54,17 @@ chmod +x doctor.sh setup.sh teardown.sh
 
 ---
 
-## 🚀 1-Command Installation
+## 🚀 1-Command Installation (Interactive Guided Setup)
 
-1. Flash your Raspberry Pi with **Raspberry Pi OS (64-bit)** or **Debian Bookworm (ARM64)**.
-2. Clone this repository and run the setup script:
+PurplePi features a guided in-terminal setup wizard that inspects CPU architecture and RAM, configures isolated Docker bridges, and launches the range without manual configuration:
 
 ```bash
 git clone https://github.com/dongkeykong/PurplePi.git
 cd PurplePi
 sudo ./setup.sh
 ```
+
+> **Automated / Headless Deployments**: Run `sudo ./setup.sh --non-interactive` or `sudo ./setup.sh -y` to deploy silently using default settings!
 
 Once running, access the services in your browser:
 - 🛡️ **Blue Team Split-Screen Range & SOC Dashboard**: `http://<pi-ip>:8443`

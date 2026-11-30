@@ -3,6 +3,7 @@ services:
   # RED TEAM: Headless Kali Linux with Web Terminal (ttyd)
   # ============================================================================
   red-kali:
+    image: ghcr.io/dongkeykong/purplepi-red-kali:latest
     build:
       context: ./red
       dockerfile: Dockerfile
@@ -29,6 +30,7 @@ services:
   # Pre-seeded with Kerberoastable and AS-REP Roastable accounts
   # ============================================================================
   blue-dc:
+    image: ghcr.io/dongkeykong/purplepi-blue-dc:latest
     build:
       context: ./blue/ad-dc
       dockerfile: Dockerfile
@@ -50,6 +52,7 @@ services:
   # BLUE TEAM: Vulnerable Web Application (Diagnostic Tool)
   # ============================================================================
   blue-web:
+    image: ghcr.io/dongkeykong/purplepi-blue-web:latest
     build:
       context: ./blue/web
       dockerfile: Dockerfile
@@ -66,6 +69,7 @@ services:
   # MODULE: Canary SSH Honeypot (Deception Engineering)
   # ============================================================================
   canary-honeypot:
+    image: ghcr.io/dongkeykong/purplepi-canary-honeypot:latest
     build:
       context: ./modules/honeypot
       dockerfile: Dockerfile
@@ -82,6 +86,7 @@ services:
   # BLUE TEAM / SENSOR: Suricata Network Intrusion Detection System
   # ============================================================================
   blue-sensor:
+    image: ghcr.io/dongkeykong/purplepi-blue-sensor:latest
     build:
       context: ./blue/sensor
       dockerfile: Dockerfile
@@ -100,6 +105,7 @@ services:
   # MODULE: SOAR Auto-Containment Engine (Active Self-Healing Defense)
   # ============================================================================
   blue-soar:
+    image: ghcr.io/dongkeykong/purplepi-blue-soar:latest
     build:
       context: ./modules/soar
       dockerfile: Dockerfile
@@ -117,6 +123,7 @@ services:
   # BLUE TEAM: Live Web Log & Threat Stream Dashboard
   # ============================================================================
   blue-dashboard:
+    image: ghcr.io/dongkeykong/purplepi-blue-dashboard:latest
     build:
       context: ./blue/siem
       dockerfile: Dockerfile
