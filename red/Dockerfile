@@ -3,10 +3,7 @@ FROM kalilinux/kali-rolling:latest
 ENV DEBIAN_FRONTEND=noninteractive
 ENV DEBCONF_NONINTERACTIVE_SEEN=true
 
-RUN set -eux; \
-    echo "exit 101" > /usr/sbin/policy-rc.d; \
-    chmod +x /usr/sbin/policy-rc.d; \
-    apt-get update; \
+RUN apt-get update && \
     apt-get install -y --no-install-recommends \
         ca-certificates \
         curl \
@@ -30,20 +27,15 @@ RUN set -eux; \
         tcpdump \
         procps \
         jq \
-        less; \
-    apt-get install -y --no-install-recommends \
-        python3-impacket \
-        python3-ldap3 \
-        python3-requests || true; \
-    rm -rf /var/lib/apt/lists/*; \
-    rm -f /usr/sbin/policy-rc.d
+        less && \
+    rm -rf /var/lib/apt/lists/*
 
 ENV VIRTUAL_ENV=/opt/venv
-RUN python3 -m venv --system-site-packages $VIRTUAL_ENV
+RUN python3 -m venv $VIRTUAL_ENV
 ENV PATH="$VIRTUAL_ENV/bin:$PATH"
 
 RUN pip install --no-cache-dir --upgrade pip setuptools wheel && \
-    pip install --no-cache-dir netexec bloodhound requests ldap3 impacket || true
+    pip install --no-cache-dir requests ldap3 bloodhound impacket netexec
 
 WORKDIR /workspace
 
