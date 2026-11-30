@@ -2,7 +2,8 @@ FROM kalilinux/kali-rolling:latest
 
 ENV DEBIAN_FRONTEND=noninteractive
 
-# Install essential CLI tools, Python, build headers for C extensions (needed by impacket/netexec), and ttyd
+# Install essential CLI tools, native Kali packages for AD & network tooling,
+# and system build dependencies for Python packages
 RUN apt-get update && apt-get install -y --no-install-recommends \
     ca-certificates \
     curl \
@@ -20,6 +21,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     gcc \
     libffi-dev \
     libssl-dev \
+    cargo \
+    rustc \
     ttyd \
     hydra \
     smbclient \
@@ -27,20 +30,20 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     procps \
     jq \
     less \
+    python3-impacket \
+    python3-ldap3 \
+    python3-requests \
+    python3-bloodhound \
     && rm -rf /var/lib/apt/lists/*
 
-# Install modern Active Directory attack tools in virtualenv with updated wheel & setuptools
+# Install netexec (and virtualenv tools) using clean flags
 ENV VIRTUAL_ENV=/opt/venv
-RUN python3 -m venv $VIRTUAL_ENV
+RUN python3 -m venv --system-site-packages $VIRTUAL_ENV
 ENV PATH="$VIRTUAL_ENV/bin:$PATH"
 
 RUN pip install --no-cache-dir --upgrade pip setuptools wheel && \
-    pip install --no-cache-dir \
-    impacket \
-    netexec \
-    bloodhound \
-    requests \
-    ldap3
+    pip install --no-cache-dir --break-system-packages netexec || \
+    pip install --no-cache-dir netexec
 
 WORKDIR /workspace
 
