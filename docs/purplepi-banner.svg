@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 950 260" width="100%" height="auto" style="background:#07090e; border-radius:12px; border:1px solid #1e2433;">
+  <defs>
+    <!-- Gradients -->
+    <linearGradient id="purpleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#b87cf8" />
+      <stop offset="50%" stop-color="#8a3ffc" />
+      <stop offset="100%" stop-color="#5a189a" />
+    </linearGradient>
+    <linearGradient id="redGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ff3366" />
+      <stop offset="100%" stop-color="#ff5c8a" />
+    </linearGradient>
+    <linearGradient id="blueGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00b4d8" />
+      <stop offset="100%" stop-color="#0077b6" />
+    </linearGradient>
+    <linearGradient id="borderGlow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ff3366" stop-opacity="0.8" />
+      <stop offset="50%" stop-color="#8a3ffc" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#00b4d8" stop-opacity="0.8" />
+    </linearGradient>
+    
+    <!-- Neon Glow Filter -->
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Circuit Grid Background Lines -->
+  <g stroke="#161b26" stroke-width="1" opacity="0.6">
+    <line x1="50" y1="0" x2="50" y2="260" />
+    <line x1="150" y1="0" x2="150" y2="260" />
+    <line x1="250" y1="0" x2="250" y2="260" />
+    <line x1="700" y1="0" x2="700" y2="260" />
+    <line x1="800" y1="0" x2="800" y2="260" />
+    <line x1="900" y1="0" x2="900" y2="260" />
+    <line x1="0" y1="65" x2="950" y2="65" />
+    <line x1="0" y1="130" x2="950" y2="130" />
+    <line x1="0" y1="195" x2="950" y2="195" />
+  </g>
+
+  <!-- Top Accent Horizon Bar (Red to Purple to Blue) -->
+  <rect x="0" y="0" width="950" height="3" fill="url(#borderGlow)" />
+  
+  <!-- Left Side: Red Team Indicator -->
+  <g transform="translate(45, 30)">
+    <circle cx="6" cy="6" r="4" fill="#ff3366" filter="url(#softGlow)" />
+    <text x="18" y="10" fill="#ff5c8a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', monospace" font-size="11" font-weight="700" letter-spacing="1.5">RED TEAM : OFFENSIVE MESH</text>
+  </g>
+
+  <!-- Right Side: Blue Team Indicator -->
+  <g transform="translate(685, 30)">
+    <circle cx="6" cy="6" r="4" fill="#00b4d8" filter="url(#softGlow)" />
+    <text x="18" y="10" fill="#00b4d8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', monospace" font-size="11" font-weight="700" letter-spacing="1.5">BLUE TEAM : AUTONOMOUS SOAR</text>
+  </g>
+
+  <!-- Center: Main PURPLEPI Logo Typography -->
+  <g text-anchor="middle">
+    <!-- Drop Shadow / Glow Silhouette -->
+    <text x="475" y="148" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Impact, sans-serif" font-size="82" font-weight="900" letter-spacing="8" fill="#8a3ffc" opacity="0.3" filter="url(#glow)">PURPLEPI</text>
+    
+    <!-- Primary Hero Text -->
+    <text x="475" y="145" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Impact, sans-serif" font-size="80" font-weight="900" letter-spacing="8" fill="url(#purpleGrad)">PURPLEPI</text>
+  </g>
+
+  <!-- Cyber Subtitle & Target Bracket -->
+  <g text-anchor="middle">
+    <text x="475" y="185" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', monospace" font-size="14" font-weight="700" fill="#c4b5fd" letter-spacing="4">THE POCKET CYBER RANGE</text>
+    <text x="475" y="215" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', monospace" font-size="11" fill="#8b949e" letter-spacing="2">DUAL-PERSPECTIVE ADVERSARY SIMULATION &bull; ARM64 NATIVE</text>
+  </g>
+
+  <!-- Bottom Accent Highlights -->
+  <path d="M 120 235 L 350 235" stroke="url(#redGrad)" stroke-width="2" stroke-linecap="round" />
+  <circle cx="475" cy="235" r="3" fill="#8a3ffc" filter="url(#softGlow)" />
+  <path d="M 600 235 L 830 235" stroke="url(#blueGrad)" stroke-width="2" stroke-linecap="round" />
+</svg>
