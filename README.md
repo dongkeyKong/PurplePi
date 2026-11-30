@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/purplepi-banner.svg" alt="PurplePi: The Pocket Cyber Range" width="100%" />
+![PurplePi: The Pocket Cyber Range](docs/purplepi-banner.svg)
 
 [![Platform](https://img.shields.io/badge/PLATFORM-Raspberry%20Pi%204%2F5%20ARM64-6e40c9?style=flat-square&logo=raspberrypi&logoColor=white)](https://github.com/dongkeykong/PurplePi)
 [![Footprint](https://img.shields.io/badge/RAM-%3C%202.5%20GB%20TOTAL-000000?style=flat-square&logo=linux&logoColor=lime)](https://github.com/dongkeykong/PurplePi)
